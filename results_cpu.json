@@ -1,0 +1,20 @@
+{
+  "device": "CPU (2 threads, Intel Xeon)",
+  "imgsz": 640,
+  "runs": 100,
+  "max_abs_raw_diff": 0.002136,
+  "detections_pt": 5,
+  "detections_ort": 5,
+  "matched_same_class_iou_gt_0.9": 5,
+  "pytorch_cpu": {
+    "mean_ms": 54.45,
+    "p50_ms": 51.17,
+    "p95_ms": 69.57
+  },
+  "onnxruntime_cpu": {
+    "mean_ms": 40.39,
+    "p50_ms": 40.12,
+    "p95_ms": 41.94
+  },
+  "model_size_mb": 12.85
+}
