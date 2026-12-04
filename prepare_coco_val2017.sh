@@ -3,7 +3,8 @@
 # The train split (about 19 GB) is not needed for evaluation.
 set -euo pipefail
 
-DATASETS_DIR=$(python3 -c "from ultralytics.utils import DATASETS_DIR; print(DATASETS_DIR)")
+# ultralytics can print a settings notice on first import, so keep only the last line (the path).
+DATASETS_DIR=$(python3 -c "from ultralytics.utils import DATASETS_DIR; print(DATASETS_DIR)" | tail -n 1)
 COCO="$DATASETS_DIR/coco"
 mkdir -p "$COCO/images"
 
