@@ -50,6 +50,14 @@ same 5 detections with matching classes (IoU > 0.9).
 
 - The TensorRT engine is tied to the GPU architecture and the TensorRT version. It must be rebuilt on other hardware. Only the L4 was tested.
 - Latency is measured at batch 1 and one fixed input size. Throughput at larger batches was not measured.
-- Only FP16 was tested. INT8 was not.
+- INT8 is being added: see `yolov8_int8_colab.ipynb` (500 calibration images, evaluation on the other 4,500 COCO val2017 images).
 - Preprocessing and NMS are not included in the latency numbers.
 - The engine file is 87 MB and is not stored in this repository.
+
+## INT8 (in progress)
+
+`yolov8_int8_colab.ipynb` builds a TensorRT INT8 engine with post-training calibration and compares it with
+PyTorch FP32 and TensorRT FP16. COCO val2017 is split once (seed 0): 500 images are used only for calibration,
+and all formats are evaluated on the remaining 4,500, so the calibration images never leak into the evaluation.
+
+https://colab.research.google.com/github/Abdulbaasit98/yolov8-onnx-tensorrt/blob/main/yolov8_int8_colab.ipynb
